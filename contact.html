@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetBuddy</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container">
+             <a href="#" class="logo">
+            <img src="BUDGETBUDDY.png" alt="BudgetBuddy Logo" class="logo-img">
+        </a>
+            <h1 class="logo">BudgetBuddy</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="#">Features</a>
+                <a href="#">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="signup.html">
+                <button class="btn-signup">Sign Up</button>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>Have questions or feedback? We’d love to hear from you.</p>
+
+   <form id="contactForm" class="contact-form">
+  <input type="text" placeholder="Your Name" required>
+  <input type="email" placeholder="Your Email" required>
+  <textarea placeholder="Your Message" rows="5" required></textarea>
+  <button type="submit">Send Message</button>
+</form>
+<script>
+  const form = document.getElementById('contactForm');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault(); // Prevents the default form submission
+    alert('Thank you! Your message has been sent successfully.');
+    form.reset(); // Optional: clears the form after submission
+  });
+</script>
+
+
+    <div class="contact-grid">
+        <!-- Google Map -->
+        <div class="map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772.0868372158887!2d72.82359801535215!3d18.922040687169936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7d1d2134f09f7%3A0x1c7c5f5d9141b3e2!2sMaker%20Chambers%20IV%2C%20Nariman%20Point%2C%20Mumbai%20-%20400021!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+            width="100%" 
+            height="400" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="contact-details">
+          <h3>📍 Address</h3>
+          <p>
+            BudgetBuddy HQ <br>
+            5th Floor, Maker Chambers IV, <br>
+            Nariman Point, Mumbai – 400021, <br>
+            Maharashtra, India
+          </p>
+
+          <h3>📞 Phone</h3>
+          <p>+91 98765 43210</p>
+
+          <h3>✉️ Email</h3>
+          <p>support@budgetbuddy.com</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+ <footer>
+    <div class="container footer-grid">
+
+        <div class="footer-about">
+            <h3><span class="icon">💰</span> BudgetBuddy</h3>
+            <p>Helping you manage money smarter, track expenses, and save better.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4><span class="icon">🔗</span> Quick Links</h4>
+            <a href="index.html"><span class="icon">🏠</span> Home</a>
+            <a href="#"><span class="icon">📋</span> Features</a>
+            <a href="#"><span class="icon">ℹ️</span> About</a>
+            <a href="contact.html"><span class="icon">✉️</span> Contact</a>
+        </div>
+
+        <div class="footer-social">
+            <h4><span class="icon">🤝</span> Follow Us</h4>
+            <a href="#"><span class="icon">👍</span> Facebook</a>
+            <a href="#"><span class="icon">🐦</span> Twitter</a>
+            <a href="#"><span class="icon">📸</span> Instagram</a>
+            <a href="#"><span class="icon">💼</span> LinkedIn</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 BudgetBuddy. Designed with <span class="icon">❤️</span></p>
+    </div>
+</footer>
+
+</body>
+</html>
