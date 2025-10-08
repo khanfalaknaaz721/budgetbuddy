@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - BudgetBuddy</title>
+<!-- Google Fonts: Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #0d1b2a; /* Dark background */
+        color: white; /* White text */
+    }
+
+    /* ====== Unique Top Section ====== */
+    .hero-header {
+        background: linear-gradient(135deg, #112240, #1c2b3a);
+        text-align: center;
+        padding: 60px 20px 40px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-header h1 {
+        font-size: 3em;
+        margin: 0;
+        font-weight: 700;
+        position: relative;
+        display: inline-block;
+    }
+
+    .hero-header h1::after {
+        position: absolute;
+        right: -40px;
+        top: -10px;
+        font-size: 1.5em;
+        animation: sparkle 2s infinite alternate;
+    }
+
+    @keyframes sparkle {
+        0% { transform: translateY(0) scale(1); opacity: 0.8; }
+        50% { transform: translateY(-5px) scale(1.2); opacity: 1; }
+        100% { transform: translateY(0) scale(1); opacity: 0.8; }
+    }
+
+    .hero-header p {
+        font-size: 1.2em;
+        margin-top: 15px;
+        color: #a0b8d0;
+        font-weight: 400;
+    }
+
+    .hero-header .accent-line {
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        margin: 20px auto 0;
+        border-radius: 2px;
+    }
+
+    /* ====== Sections ====== */
+    .container {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    section {
+        margin-bottom: 30px;
+        background-color: #112240; /* Slightly lighter dark for sections */
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        color: white;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    p {
+        font-weight: 400;
+        line-height: 1.6;
+    }
+
+    ul {
+        list-style-type: disc;
+        padding-left: 20px;
+    }
+
+    a {
+        color: #ff9a9e; /* Accent links */
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    /* ====== Footer ====== */
+    footer {
+        background-color: #1b263b; /* Dark footer */
+        color: white;
+        padding: 40px 20px 20px;
+    }
+
+    .footer-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        justify-content: space-between;
+    }
+
+    .footer-grid h3, .footer-grid h4 {
+        margin-bottom: 15px;
+        color: white;
+        font-weight: 600;
+    }
+
+    .footer-grid a {
+        display: block;
+        text-decoration: none;
+        color: white;
+        margin-bottom: 8px;
+        font-weight: 400;
+    }
+
+    .footer-grid a:hover {
+        color: #ff9a9e;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #ccc;
+    }
+</style>
+</head>
+<body>
+
+<!-- ====== Unique Hero Header ====== -->
+<div class="hero-header">
+    <h1>About Us</h1>
+    <p>Discover BudgetBuddy – simplifying money management, tracking expenses, and achieving financial goals effortlessly.</p>
+    <div class="accent-line"></div>
+</div>
+
+<div class="container">
+
+    <section>
+        <h2>Who We Are?</h2>
+        <p>Welcome to BudgetBuddy, your go-to destination for a free, easy-to-use tool designed to simplify managing your finances. Whether you're a student, professional, or anyone who wants to track their spending, our tracker helps you stay organized and in control of your expenses effortlessly.</p>
+    </section>
+
+    <section>
+        <h2>Our Mission</h2>
+        <p>Our mission is to provide a simple and free Expense Tracker that helps everyone manage their daily spending with ease. We believe in making money management stress-free and accessible for all, so you can focus on your goals without worrying about complex tools.</p>
+    </section>
+
+    <section>
+        <h2>What We Offer</h2>
+        <ul>
+            <li>Expense Logging: Quickly add your daily expenses with categories like food, travel, shopping, and more.</li>
+            <li>Budget Management: Set monthly budgets and track how much you’ve spent versus how much is left.</li>
+            <li>Reports & Insights: Get clear summaries, charts, and statistics to understand your spending habits.</li>
+            <li>Multi-Device Access: Access your expense data anytime, anywhere—on mobile or desktop.</li>
+            <li>Data Security: Your financial data is safe, private, and only accessible to you.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Why Choose Us?</h2>
+        <ul>
+            <li>Free & Easy to Use: Add and track your expenses without any hidden charges.</li>
+            <li>Simple & Intuitive: No complicated steps—just log your spending and see where your money goes.</li>
+            <li>Budget-Friendly: Set budgets and get alerts when you’re close to overspending.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Our Team</h2>
+        <p>We are a small but passionate team of developers and finance enthusiasts dedicated to making money management simple for everyone. Our goal is to create a tracker that is easy to use, reliable, and truly helpful in your daily life. We constantly improve the tracker based on user feedback.</p>
+    </section>
+
+    <section>
+        <h2>Contact Us</h2>
+        <p>Have questions, suggestions, or feedback? We’d love to hear from you! Email us at: <a href="mailto:support@budgetbuddy.com">support@budgetbuddy.com</a></p>
+    </section>
+
+</div>
+
+<!-- ====== Footer ====== -->
+<footer>
+    <div class="container footer-grid">
+
+        <div class="footer-about">
+            <h3><span class="icon">💰</span> BudgetBuddy</h3>
+            <p>Helping you manage money smarter, track expenses, and save better.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4><span class="icon">🔗</span> Quick Links</h4>
+            <a href="#"><span class="icon">🏠</span> Home</a>
+            <a href="#"><span class="icon">📋</span> Features</a>
+            <a href="#"><span class="icon">ℹ️</span> About</a>
+            <a href="#"><span class="icon">✉️</span> Contact</a>
+        </div>
+
+        <div class="footer-social">
+            <h4><span class="icon">🤝</span> Follow Us</h4>
+            <a href="#"><span class="icon">👍</span> Facebook</a>
+            <a href="#"><span class="icon">🐦</span> Twitter</a>
+            <a href="#"><span class="icon">📸</span> Instagram</a>
+            <a href="#"><span class="icon">💼</span> LinkedIn</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 BudgetBuddy. Designed with <span class="icon">❤️</span></p>
+    </div>
+</footer>
+
+</body>
+</html>
