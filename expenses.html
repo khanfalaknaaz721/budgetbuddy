@@ -29,34 +29,39 @@
         }
 
         body {
-    background: #1b263b;
-    min-height: 100vh;
-    padding: 20px;
-    color: #f0f0f0; /* light text for contrast */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+            background: #1b263b;
+            min-height: 100vh;
+            padding: 20px;
+            color: #f0f0f0;
+            /* light text for contrast */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-.card {
-    background: rgba(27, 38, 59, 0.95); /* slightly transparent dark card */
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); /* darker shadow */
-    transition: all 0.3s ease;
-}
+        .card {
+            background: rgba(27, 38, 59, 0.95);
+            /* slightly transparent dark card */
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            /* darker shadow */
+            transition: all 0.3s ease;
+        }
 
-.balance-item {
-    background: rgba(255, 255, 255, 0.05); /* subtle contrast for balance cards */
-}
+        .balance-item {
+            background: rgba(255, 255, 255, 0.05);
+            /* subtle contrast for balance cards */
+        }
 
-.radio-option.selected {
-    background: rgba(67, 97, 238, 0.2); /* subtle highlight for selected option */
-}
+        .radio-option.selected {
+            background: rgba(67, 97, 238, 0.2);
+            /* subtle highlight for selected option */
+        }
 
-footer {
-    color: rgba(255,255,255,0.6);
-}
+        footer {
+            color: rgba(255, 255, 255, 0.6);
+        }
 
 
         .container {
@@ -66,13 +71,14 @@ footer {
         }
 
         /* Header */
-        header {
+        .headers {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 30px;
             padding: 20px;
             background: var(--card-bg);
+
             border-radius: 20px;
             box-shadow: var(--shadow);
         }
@@ -255,11 +261,13 @@ footer {
             border-radius: 10px;
             cursor: pointer;
             transition: var(--transition);
+            background: #215d87;
         }
 
         .radio-option.selected {
             border-color: var(--primary);
             background: rgba(1, 79, 134, 0.05);
+            color: #014f86;
         }
 
         .radio-option i {
@@ -326,6 +334,7 @@ footer {
 
         .transaction-details h3 {
             font-size: 16px;
+            color: #014f86;
             margin-bottom: 5px;
         }
 
@@ -369,22 +378,109 @@ footer {
         }
 
         /* Footer */
+        /* ====== Footer Styles ====== */
         footer {
-            text-align: center;
-            padding: 20px;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 14px;
-            margin-top: 30px;
+            background: #1b263b;
+            color: #e0e1dd;
+            padding: 50px 20px 20px 20px;
+            font-size: 16px;
         }
 
-        footer a {
-            color: white;
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about h3,
+        .footer-links h4,
+        .footer-social h4 {
+            margin-bottom: 15px;
+            color: #778da9;
+        }
+
+        .footer-about h3 i,
+        .footer-links h4 i,
+        .footer-social h4 i {
+            margin-right: 8px;
+            color: #415a77;
+        }
+
+        .footer-links a,
+        .footer-social a {
+            display: block;
+            margin: 8px 0;
+            color: #e0e1dd;
             text-decoration: none;
+            transition: 0.3s;
         }
 
-        footer a:hover {
-            text-decoration: underline;
+        .footer-links a i,
+        .footer-social a i {
+            margin-right: 8px;
+            color: #415a77;
         }
+
+        .footer-links a:hover,
+        .footer-social a:hover {
+            color: #778da9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 14px;
+            color: #778da9;
+            border-top: 1px solid #415a77;
+            padding-top: 15px;
+        }
+
+        .footer-bottom i {
+            color: red;
+            margin-left: 5px;
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .footer-about .icon,
+        .footer-links .icon,
+        .footer-social .icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        /* ====== Header CSS ====== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: #1b263b; /* dark background same as body */
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+header .logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #e0e1dd; /* light text */
+}
+
+header nav a {
+    color: #e0e1dd; /* light text for links */
+    text-decoration: none;
+    margin-left: 20px;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: #778da9; /* hover effect */
+}
+
+
 
         /* Responsive */
         @media (max-width: 576px) {
@@ -406,18 +502,20 @@ footer {
 
 <body>
     <div class="container">
-        <header>
+        
+
+        <div class="headers">
             <div class="brand">
                 <div class="logo">BB</div>
                 <div class="brand-text">
-                    <h1>BudgetBuddy</h1>
-                    <p>Expense Tracker</p>
+                    <h1 style=" color: #014f86;">BudgetBuddy</h1>
+                    <p style=" color: #014f86;">Expense Tracker</p>
                 </div>
             </div>
             <div class="actions">
                 <button class="btn" id="reset-btn"><i class="fas fa-redo"></i> Reset Data</button>
             </div>
-        </header>
+      </div>
 
         <div class="dashboard">
             <div class="card">
@@ -493,9 +591,35 @@ footer {
             <h2><i class="fas fa-history"></i> Recent Transactions</h2>
             <div class="transactions" id="transactions-list"></div>
         </div>
-
         <footer>
-            <p>&copy; 2025 BudgetBuddy</p>
+            <div class="container footer-grid">
+
+                <div class="footer-about">
+                    <h3><span class="icon">💰</span> BudgetBuddy</h3>
+                    <p>Helping you manage money smarter, track expenses, and save better.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4><span class="icon">🔗</span> Quick Links</h4>
+                    <a href="index.html"><span class="icon">🏠</span> Home</a>
+                    <a href="feature.html"><span class="icon">📋</span> Features</a>
+                    <a href="about.html"><span class="icon">ℹ️</span> About</a>
+                    <a href="contact.html"><span class="icon">✉️</span> Contact</a>
+                </div>
+
+                <div class="footer-social">
+                    <h4><span class="icon">🤝</span> Follow Us</h4>
+                    <a href="#"><span class="icon">👍</span> Facebook</a>
+                    <a href="#"><span class="icon">🐦</span> Twitter</a>
+                    <a href="#"><span class="icon">📸</span> Instagram</a>
+                    <a href="#"><span class="icon">💼</span> LinkedIn</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 BudgetBuddy. Designed with <span class="icon">❤️</span></p>
+            </div>
         </footer>
     </div>
 
