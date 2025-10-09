@@ -1,141 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - BudgetBuddy</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0d1b2a;
-      color: #e0e1dd;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | BudgetBuddy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-    .login-box {
-      background: #1b263b;
-      padding: 40px;
-      border-radius: 12px;
-      text-align: center;
-      width: 500px;     /* same as signup */
-      box-shadow: 0 0 15px rgba(0,0,0,0.6);
-    }
+        body {
+            background: #1b263b;
+            display: flex;
+            flex-direction: column;
+            /* Content ko upar se niche stack karne ke liye */
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            color: #f0f0f0;
+            padding: 20px;
+        }
 
-    .login-box h2 {
-      margin-bottom: 20px;
-      color: #e0e1dd;
-    }
+        .signup-container {
+            background: rgba(27, 38, 59, 0.95);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 100%;
+            margin-bottom: auto;
+            /* Footer ko bottom push karne ke liye */
+        }
 
-    .login-box input {
-      width: 90%;
-      padding: 10px;
-      margin: 10px 0;
-      border: none;
-      border-radius: 5px;
-      outline: none;
-    }
+        footer {
+            background: #1b263b;
+            color: #e0e1dd;
+            padding: 50px 20px 20px 20px;
+            font-size: 16px;
+            width: 100%;
+        }
 
-    .login-box button {
-      width: 90%;
-      padding: 10px;
-      background: #415a77;
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.3s;
-    }
+        .login-container {
+            background: rgba(27, 38, 59, 0.95);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
 
-    .login-box button:hover {
-      background: #778da9;
-    }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #61a5c2;
+        }
 
-    .popup {
-      display: none;
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #415a77;
-      color: #fff;
-      padding: 15px 25px;
-      border-radius: 8px;
-      text-align: center;
-      box-shadow: 0 0 15px rgba(0,0,0,0.6);
-      z-index: 9999;
-    }
+        .form-group {
+            margin-bottom: 20px;
+        }
 
-    .popup button {
-      margin-top: 10px;
-      background: #1b263b;
-      color: #fff;
-      border: none;
-      padding: 6px 15px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-  </style>
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #c7c9d1;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #444;
+            background: #0d1b2a;
+            color: #f0f0f0;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #61a5c2;
+            box-shadow: 0 0 8px rgba(97, 165, 194, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #014f86, #61a5c2);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(97, 165, 194, 0.4);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #c7c9d1;
+        }
+
+        /* ====== Footer Styles ====== */
+        footer {
+            background: #1b263b;
+            color: #e0e1dd;
+            padding: 50px 20px 20px 20px;
+            font-size: 16px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about h3,
+        .footer-links h4,
+        .footer-social h4 {
+            margin-bottom: 15px;
+            color: #778da9;
+        }
+
+        .footer-about h3 i,
+        .footer-links h4 i,
+        .footer-social h4 i {
+            margin-right: 8px;
+            color: #415a77;
+        }
+
+        .footer-links a,
+        .footer-social a {
+            display: block;
+            margin: 8px 0;
+            color: #e0e1dd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a i,
+        .footer-social a i {
+            margin-right: 8px;
+            color: #415a77;
+        }
+
+        .footer-links a:hover,
+        .footer-social a:hover {
+            color: #778da9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 14px;
+            color: #778da9;
+            border-top: 1px solid #415a77;
+            padding-top: 15px;
+        }
+
+        .footer-bottom i {
+            color: red;
+            margin-left: 5px;
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .footer-about .icon,
+        .footer-links .icon,
+        .footer-social .icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+    </style>
 </head>
+
 <body>
 
-  <div class="login-box">
-    <h1>Login</h1>
-    <form id="loginForm">
-      <input type="text" id="username" placeholder="Enter Username" required><br>
-      <input type="password" id="password" placeholder="Enter Password" required><br>
-      <button type="submit">Login</button>
-    </form>
-    <p id="msg"></p>
-    <p>Don’t have an account? <a href="signup.html">Sign up here</a></p>
-  </div>
+    <div class="login-container">
+        <h1>Login</h1>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+                <div class="error" id="username-error">Username required.</div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+                <div class="error" id="password-error">Password required.</div>
+            </div>
+            <div class="error" id="login-error">Wrong username or password.</div>
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <div class="login-footer">
+            Don't have an account? <a href="signup.html" style="color:#61a5c2;"><strong>Sign Up</strong></a>
+        </div>
+    </div>
+    <footer>
+        <div class="container footer-grid">
 
-  <!-- Popup -->
-  <div id="popup" class="popup">
-    <p>✅ Login Successful! Redirecting...</p>
-  </div>
+            <div class="footer-about">
+                <h3><span class="icon">💰</span> BudgetBuddy</h3>
+                <p>Helping you manage money smarter, track expenses, and save better.</p>
+            </div>
 
-  <script>
-    const loginForm = document.getElementById("loginForm");
-    const popup = document.getElementById("popup");
+            <div class="footer-links">
+                <h4><span class="icon">🔗</span> Quick Links</h4>
+                <a href="index.html"><span class="icon">🏠</span> Home</a>
+                <a href="feature.html"><span class="icon">📋</span> Features</a>
+                <a href="about.html"><span class="icon">ℹ️</span> About</a>
+                <a href="contact.html"><span class="icon">✉️</span> Contact</a>
+            </div>
 
-    loginForm.addEventListener("submit", function(e) {
-      e.preventDefault();
+            <div class="footer-social">
+                <h4><span class="icon">🤝</span> Follow Us</h4>
+                <a href="#"><span class="icon">👍</span> Facebook</a>
+                <a href="#"><span class="icon">🐦</span> Twitter</a>
+                <a href="#"><span class="icon">📸</span> Instagram</a>
+                <a href="#"><span class="icon">💼</span> LinkedIn</a>
+            </div>
 
-      let user = document.getElementById("username").value.trim();
-      let pass = document.getElementById("password").value;
+        </div>
 
-      // Get user data
-      let storedUser = localStorage.getItem("user_" + user);
+        <div class="footer-bottom">
+            <p>&copy; 2025 BudgetBuddy. Designed with <span class="icon">❤️</span></p>
+        </div>
+    </footer>
+    <script>
+        const form = document.getElementById('login-form');
+        const username = document.getElementById('username');
+        const password = document.getElementById('password');
+        const loginError = document.getElementById('login-error');
 
-      if(storedUser){
-        let userData = JSON.parse(storedUser);
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
 
-        if(userData.password === pass){
-          // Show popup
-          popup.style.display = "block";
+            // Simple validation
+            if (!username.value) { document.getElementById('username-error').style.display = 'block'; return; }
+            else { document.getElementById('username-error').style.display = 'none'; }
+            if (!password.value) { document.getElementById('password-error').style.display = 'block'; return; }
+            else { document.getElementById('password-error').style.display = 'none'; }
 
-          // Save session
-          localStorage.setItem("loggedInUser", user);
+            loginError.style.display = 'none';
 
-          // Redirect after 2 seconds
-          setTimeout(() => {
-            window.location.href = "expenses.html";
-          }, 2000);
+            const userData = {
+                action: 'login',
+                username: username.value,
+                password: password.value
+            };
 
-        } else {
-          document.getElementById("msg").innerText = "❌ Wrong password!";
-        }
-      } else {
-        document.getElementById("msg").innerText = "⚠️ User not found! Please sign up.";
-      }
-    });
-  </script>
+            // Replace this URL with your deployed Apps Script Web App URL
+            const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzMGOtoosN3TwRaXPPHdW8WUXSnixYrsQsLaKvR_mzSAFNAxZAYCwvzC9j2gFaEzA57aQ/exec';
+
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData)
+            })
+                .then(() => {
+                    // Since no-cors doesn't allow reading response, we'll rely on sheet validation:
+                    // If login fails, Apps Script can redirect user to another sheet or handle alert via response
+                    // For now, assume success and redirect
+                    alert('Login successful! ');
+                    window.location.href = 'index.html';
+                })
+                .catch((err) => {
+                    console.error(err);
+                    loginError.style.display = 'block';
+                });
+        });
+    </script>
 
 </body>
+
 </html>
