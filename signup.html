@@ -4,147 +4,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - BudgetBuddy</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Sign Up | BudgetBuddy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
         body {
-            font-family: Arial, sans-serif;
+    background: #1b263b;
+    display: flex;
+    flex-direction: column; /* Content ko upar se niche stack karne ke liye */
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    color: #f0f0f0;
+    padding: 20px;
+}
+
+.signup-container {
+    background: rgba(27,38,59,0.95);
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 450px;
+    width: 100%;
+    margin-bottom: auto; /* Footer ko bottom push karne ke liye */
+}
+
+footer {
+    background: #1b263b;
+    color: #e0e1dd;
+    padding: 50px 20px 20px 20px;
+    font-size: 16px;
+    width: 100%;
+}
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #61a5c2;
+        }
+
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #c7c9d1;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #444;
             background: #0d1b2a;
-            color: #e0e1dd;
+            color: #f0f0f0;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #61a5c2;
+            box-shadow: 0 0 8px rgba(97, 165, 194, 0.5);
+        }
+
+        /* Avatar Selection */
+        .avatar-selection {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
-            margin: 0;
+            font-size: 30px;
+            background: #0d1b2a;
         }
 
-        .login-box {
-            background: #1b263b;
-            padding: 40px;
-            /* andar ka space aur bada */
-            border-radius: 12px;
-            text-align: center;
-            width: 500px;
-            /* yahan width badhaya */
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+        .avatar.selected {
+            border-color: #61a5c2;
+            transform: scale(1.1);
         }
 
-
-        .login-box h2 {
-            margin-bottom: 20px;
-            color: #e0e1dd;
-        }
-
-        .login-box input {
-            width: 90%;
-            padding: 10px;
-            margin: 10px 0;
+        /* Button */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #014f86, #61a5c2);
             border: none;
-            border-radius: 5px;
-            outline: none;
-        }
-
-        .login-box button {
-            width: 90%;
-            padding: 10px;
-            background: #415a77;
-            color: #fff;
-            border: none;
-            border-radius: 5px;
+            border-radius: 10px;
+            color: white;
             font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
             transition: 0.3s;
         }
 
-        .login-box button:hover {
-            background: #778da9;
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(97, 165, 194, 0.4);
         }
 
-        .popup {
+        /* Error Messages */
+        .error {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
             display: none;
-            position: fixed;
-            top: 20px;
-            /* screen ke top se distance */
-            left: 50%;
-            transform: translateX(-50%);
-            /* horizontally center */
-            background: #ffffff;
-            color: #204494;
-            padding: 15px 25px;
-            border-radius: 8px;
-            text-align: center;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
-            z-index: 9999;
-            /* hamesha upar dikhne ke liye */
         }
 
+        /* Footer */
+        .signup-footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #c7c9d1;
+        }
 
-        .popup button {
-            margin-top: 25px;
-            width: auto;
-            height: 35px;
-            padding: 10px;
-            background: #415a77;
+        /* ====== Footer Styles ====== */
+        footer {
+            background: #1b263b;
+            color: #e0e1dd;
+            padding: 50px 20px 20px 20px;
+            font-size: 16px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-about h3,
+        .footer-links h4,
+        .footer-social h4 {
+            margin-bottom: 15px;
+            color: #778da9;
+        }
+
+        .footer-about h3 i,
+        .footer-links h4 i,
+        .footer-social h4 i {
+            margin-right: 8px;
+            color: #415a77;
+        }
+
+        .footer-links a,
+        .footer-social a {
+            display: block;
+            margin: 8px 0;
+            color: #e0e1dd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a i,
+        .footer-social a i {
+            margin-right: 8px;
+            color: #415a77;
+        }
+
+        .footer-links a:hover,
+        .footer-social a:hover {
+            color: #778da9;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 14px;
+            color: #778da9;
+            border-top: 1px solid #415a77;
+            padding-top: 15px;
+        }
+
+        .footer-bottom i {
+            color: red;
+            margin-left: 5px;
+        }
+
+        .icon {
+            font-size: 28px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .footer-about .icon,
+        .footer-links .icon,
+        .footer-social .icon {
+            font-size: 20px;
+            margin-right: 8px;
         }
     </style>
 </head>
 
 <body>
-
-    <div class="login-box">
+    
+    <div class="signup-container">
         <h1>Sign Up</h1>
-        <form id="signupForm">
-            <input type="text" id="username" placeholder="Choose Username" required><br>
-            <input type="password" id="password" placeholder="Choose Password" required><br>
-            <button type="submit">Sign Up</button>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username" required>
+                <div class="error" id="username-error">Username must be 3-20 characters.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter email" required>
+                <div class="error" id="email-error">Invalid email format.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+                <div class="error" id="password-error">Password must be 8+ chars with uppercase, lowercase, number &
+                    symbol.</div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" placeholder="Confirm password" required>
+                <div class="error" id="confirm-error">Passwords do not match.</div>
+            </div>
+
+            <label>Select Avatar</label>
+            <div class="avatar-selection">
+                <div class="avatar" data-avatar="👦">👦</div>
+                <div class="avatar" data-avatar="👧">👧</div>
+                <div class="avatar" data-avatar="🧔">🧔</div>
+                <div class="avatar" data-avatar="👱‍♀️">👱‍♀️</div>
+                <div class="avatar" data-avatar="🧕">🧕</div>
+            </div>
+            <div class="error" id="avatar-error">Please select an avatar.</div>
+
+            <button type="submit" class="btn">Sign Up</button>
         </form>
-        <p id="msg"></p>
-        
-        <p>Already have an account? <strong ><a href="login.html">Login here</a></strong></p>
+        <div class="signup-footer">Already have an account? <a href="login.html" style="color:#61a5c2;"><strong>Log
+                    In</strong></a></div>
+        </br><br><br>
     </div>
+    <footer>
+        <div class="container footer-grid">
 
-    <!-- Popup -->
-    <div id="popup" class="popup">
-        <p>✅ Account created successfully! Please login.</p>
-        <button onclick="closePopup()">OK</button>
-    </div>
+            <div class="footer-about">
+                <h3><span class="icon">💰</span> BudgetBuddy</h3>
+                <p>Helping you manage money smarter, track expenses, and save better.</p>
+            </div>
 
+            <div class="footer-links">
+                <h4><span class="icon">🔗</span> Quick Links</h4>
+                <a href="index.html"><span class="icon">🏠</span> Home</a>
+                <a href="feature.html"><span class="icon">📋</span> Features</a>
+                <a href="about.html"><span class="icon">ℹ️</span> About</a>
+                <a href="contact.html"><span class="icon">✉️</span> Contact</a>
+            </div>
+
+            <div class="footer-social">
+                <h4><span class="icon">🤝</span> Follow Us</h4>
+                <a href="#"><span class="icon">👍</span> Facebook</a>
+                <a href="#"><span class="icon">🐦</span> Twitter</a>
+                <a href="#"><span class="icon">📸</span> Instagram</a>
+                <a href="#"><span class="icon">💼</span> LinkedIn</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 BudgetBuddy. Designed with <span class="icon">❤️</span></p>
+        </div>
+    </footer>
     <script>
-        const form = document.getElementById("signupForm");
-        const popup = document.getElementById("popup");
+        const form = document.getElementById('signup-form');
+        const username = document.getElementById('username');
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+        const confirmPassword = document.getElementById('confirm-password');
+        const avatars = document.querySelectorAll('.avatar');
 
-        form.addEventListener("submit", function (e) {
-            e.preventDefault();
+        let selectedAvatar = '';
 
-            let user = document.getElementById("username").value.trim();
-            let pass = document.getElementById("password").value;
-
-            // Username validation
-            if (user.length < 3) {
-                document.getElementById("msg").innerText = "⚠️ Username must be at least 3 characters!";
-                return;
-            }
-
-            // Password validation (min 8 chars, at least 1 number)
-            let passPattern = /^(?=.*[0-9]).{8,}$/;
-            if (!passPattern.test(pass)) {
-                document.getElementById("msg").innerText = "⚠️ Password must be at least 8 characters with a number!";
-                return;
-            }
-
-            // Save in localStorage
-            localStorage.setItem("user_" + user, JSON.stringify({ username: user, password: pass, salary: "" }));
-
-            // Show popup
-            popup.style.display = "block";
+        // Avatar selection
+        avatars.forEach(avatar => {
+            avatar.addEventListener('click', () => {
+                avatars.forEach(a => a.classList.remove('selected'));
+                avatar.classList.add('selected');
+                selectedAvatar = avatar.dataset.avatar;
+            });
         });
 
-        function closePopup() {
-            popup.style.display = "none";
-            window.location.href = "login.html"; // redirect to login page
+        // Validation helpers
+        function validateUsername() {
+            if (username.value.length < 3 || username.value.length > 20) {
+                document.getElementById('username-error').style.display = 'block';
+                return false;
+            }
+            document.getElementById('username-error').style.display = 'none';
+            return true;
         }
-    </script>
 
+        function validateEmail() {
+            const re = /\S+@\S+\.\S+/;
+            if (!re.test(email.value)) {
+                document.getElementById('email-error').style.display = 'block';
+                return false;
+            }
+            document.getElementById('email-error').style.display = 'none';
+            return true;
+        }
+
+        function validatePassword() {
+            const re = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+            if (!re.test(password.value)) {
+                document.getElementById('password-error').style.display = 'block';
+                return false;
+            }
+            document.getElementById('password-error').style.display = 'none';
+            return true;
+        }
+
+        function validateConfirmPassword() {
+            if (password.value !== confirmPassword.value) {
+                document.getElementById('confirm-error').style.display = 'block';
+                return false;
+            }
+            document.getElementById('confirm-error').style.display = 'none';
+            return true;
+        }
+
+        function validateAvatar() {
+            if (selectedAvatar === '') {
+                document.getElementById('avatar-error').style.display = 'block';
+                return false;
+            }
+            document.getElementById('avatar-error').style.display = 'none';
+            return true;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const validUsername = validateUsername();
+            const validEmail = validateEmail();
+            const validPassword = validatePassword();
+            const validConfirm = validateConfirmPassword();
+            const validAvatar = validateAvatar();
+
+            if (validUsername && validEmail && validPassword && validConfirm && validAvatar) {
+                // Prepare data to send to Google Sheet
+                const userData = {
+                    username: username.value,
+                    email: email.value,
+                    password: password.value, // For production, hash before sending
+                    avatar: selectedAvatar
+                };
+
+                // Example: send to Google Apps Script
+                fetch('https://script.google.com/macros/s/AKfycbzMGOtoosN3TwRaXPPHdW8WUXSnixYrsQsLaKvR_mzSAFNAxZAYCwvzC9j2gFaEzA57aQ/exec', {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(userData)
+                }).then(() => {
+                    alert('Sign-Up successful!');
+                    window.location.href = 'index.html'; // redirect to home page
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>
